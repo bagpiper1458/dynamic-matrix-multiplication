@@ -1,0 +1,22 @@
+{
+  "source_sha256": {
+    "report.py": "9ca60bc54a327982ee3c55bcb34b33f04f67db3b4f44d3f7ba1f4deba350419f",
+    "stack_report.py": "1dc0ad9e8150e24d0ee6e22bb44701285d5cf14a6797a1aee13eebb58f0e11b4"
+  },
+  "derived_sha256": {
+    "index.html": "1603cee80b97f19f0a8eef9fdde231d0507af3cfdf2eba0da21e15431e8c9dbf",
+    "memory-and-stack.png": "f4164a3c725e6c1046420a4a9ef8d9bfa48f2d641767a7a02733a58dc01fd53b",
+    "memory-and-stack.svg": "b7ff3201589f25131d8c9306208b119159aa2841e2a90a34af16da136084984c",
+    "REPORT.md": "78e800aa6751a29214ee71c23c4415b6a2ef83a0c12704ba171d188233eed5ff",
+    "stack-assembly-excerpts.txt": "871f21e2a899e7b9b40630d03cfc8f473dcc819a80f048911dd6cade37412a92",
+    "stack-estimates.csv": "84ae39dfd7f0785ae69abb3c8da8f2fa1b7e324f42ee95f8f58c8f9d376830d1",
+    "stack-frames.json": "f8eb8115b466581017e54a8713c4c895d9fad1c24c63eece6c7b718089a02103",
+    "summary.csv": "d7dad4b7102240168212fba83788b062a1ed94a9172b20dc72c38906ca52482c",
+    "time-circulant.png": "6d024aaa3874e4a3a57935c6e2a9ac05fd1ded89cc8ebdc16119fd6cfa0b09c0",
+    "time-circulant.svg": "08c4fe03e019c277ce71204dfeddb7a774aad01673f662c166b132d52979fd20",
+    "time-toeplitz.png": "e713f6ca9db3b3d96aca5826c9ec3c2b74733f522092669065078078eeeaa28b",
+    "time-toeplitz.svg": "945caf7ef7f94f2aad42db2a4dc9e58b0ceebd97b152c69f8d4f756cfa1a343f",
+    "time-unit-circulant.png": "09323be697e3e20d36b393a7bd0859c15b0e1e42af9a20791292588166eea3bf",
+    "time-unit-circulant.svg": "41a5712b13ef34529448509c792c9db024eb2a33f3ee1992a95cc52cf196afb6"
+  }
+}

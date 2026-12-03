@@ -1,3 +1,8 @@
 * text=auto eol=lf
+# Recorded experiments hash the exact bytes, including Windows newlines.
+experiments/shared-gh/results/** -text !eol whitespace=cr-at-eol
+experiments/reuse-budget/results-2026-11-30/** -text !eol whitespace=cr-at-eol
+# The measurement source manifests recorded this fixture with CRLF endings.
+tests/fixtures.txt text eol=crlf
 # Matplotlib SVG paths deliberately contain trailing spaces.
 *.svg -whitespace

@@ -6,7 +6,27 @@
 
 [![Correctness](https://github.com/bagpiper1458/dynamic-matrix-multiplication/actions/workflows/test.yml/badge.svg)](https://github.com/bagpiper1458/dynamic-matrix-multiplication/actions/workflows/test.yml)
 
-Start with the [latest three-way comparison](analysis/packed/README.md), [C++ implementations and reproduction commands](docs/packed.md), and [paper-to-code correspondence](docs/paper-correspondence.zh-TW.md).
+Start with the [latest five-method reuse and memory report](experiments/reuse-budget/results-2026-11-30/REPORT.md), [Expanded/Compact G/H sharing](experiments/shared-gh/README.md), and [paper-to-code correspondence](docs/paper-correspondence.zh-TW.md). The [earlier three-way comparison](analysis/packed/README.md) and [packed API](docs/packed.md) remain available.
+
+## Latest experiments: shared coefficients and preallocated evaluation
+
+The current C++ experiment compares **Brute force, Expanded iterative, Compact iterative, Expanded recursive and Compact recursive**. Expanded computes shared G/H coefficients once and copies them into the full layout; Compact shares both their computation and storage for circulant matrices. General Toeplitz matrices are included as a control, without assuming that G and H coincide.
+
+The [2026-11-30 reuse experiment](experiments/reuse-budget/README.md) prepares coefficients, output and workspace before timing. Output checksums run after the timer; API validation and call/loop overhead remain included. On the recorded Windows x64 CPU, general circulant N=1024 gives:
+
+| Method | Reuse time (µs) | Speedup vs. brute | Retained heap payload (bytes) |
+|---|---:|---:|---:|
+| Brute force | 580.51 | 1.00× | 1,024 |
+| Expanded iterative | 109.82 | 5.29× | 119,122 |
+| Compact iterative | 131.66 | 4.41× | 89,598 |
+| Expanded recursive | 276.76 | 2.10× | 62,117 |
+| Compact recursive | 276.75 | 2.10× | 32,593 |
+
+Heap payload includes prepared coefficients, output and workspace, but excludes original inputs, owner objects, allocator overhead and call stack. The supplemental report accounts for owner objects separately and estimates the recursive call paths from compiler stack reports and assembly. At N=1024, Expanded/Compact recursive paths are approximately 1,424/1,584 bytes **for this Windows x64 build**; these are static estimates, not firmware measurements or total-process memory.
+
+![Preallocated circulant evaluation time and speedup](experiments/reuse-budget/results-2026-11-30/time-circulant.png)
+
+All 165 heap-audit cases (2,640 reuse calls) allocate no additional heap memory during evaluation. The [full report](experiments/reuse-budget/results-2026-11-30/REPORT.md) includes all three matrix kinds, N=1..1024, raw data, timing boundaries, stack limitations and reproducibility metadata. These are CPU results; no GPU results are claimed. Both experiments and the heap audit are built and tested by the top-level CMake/CTest commands below.
 
 This project implements the algorithm in the author-provided manuscript *Improve Computing Efficiency of 2ⁿ × 2ⁿ Toeplitz Matrix and Circulant Matrix Multiplication over Galois Fields by Dynamic Multiplication*, by Yang-Bi Jiang, Yan-Wen Chen, Luo-You Jian, and Li-Der Chou. The author subsequently recovered formula-generation/validation code and clarified that PARAMS reuse had only been described in pseudocode. The reusable recursive and iterative implementations here are new work based on those sources, with fresh tests and benchmarks. No publication venue or reproduction of the original experimental environment is asserted here.
 
@@ -61,7 +81,7 @@ print(toeplitz.matvec([11, 13]))
 
 ## C++17
 
-The improved implementations are in `cpp/packed_matrix.hpp`, with the shared field kernel in `cpp/dynamic_matrix.hpp`. The original recursive and iterative implementations remain available as references. The C++ API uses `std::vector<std::uint8_t>`; callers must validate wider numeric input before conversion to bytes. See [the compact API](docs/packed.md) for recursive/iterative preparation and allocation-free buffer reuse.
+The packed implementations are in `cpp/packed_matrix.hpp`, with the shared field kernel in `cpp/dynamic_matrix.hpp`. The later Expanded/Compact implementations are in [`experiments/shared-gh/shared_matrix.hpp`](experiments/shared-gh/shared_matrix.hpp), and the latest measurement harness is in [`experiments/reuse-budget`](experiments/reuse-budget/README.md). The original recursive and iterative implementations remain available as references. The C++ API uses `std::vector<std::uint8_t>`; callers must validate wider numeric input before conversion to bytes. See [the packed API](docs/packed.md) for recursive/iterative preparation and allocation-free buffer reuse.
 
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
@@ -87,7 +107,7 @@ auto result = plan.iterative({0xDB, 0x13, 0x53, 0x45});
 auto recursive_result = plan.recursive({0xDB, 0x13, 0x53, 0x45});
 ```
 
-## Benchmarks
+## Earlier packed benchmarks
 
 Measured on Windows 11 with Clang 18.1.6 and `-O3`; N=1024, prepared matrix, allocating application, median milliseconds per call:
 
@@ -101,7 +121,7 @@ These exclude matrix preparation. First-use Toeplitz brute force and iterative c
 
 ![Time comparison across three matrix types and three use cases](analysis/packed/time.png)
 
-The latest [compact brute-force/recursive/iterative comparison](analysis/packed/README.md) ([HTML charts](analysis/packed/report.html)) measures all three improved algorithms, with the old versions timed in the same run. It separates first use, prepared evaluation with allocations, and prepared evaluation with reusable buffers. It also reports memory with and without retained coefficients. At N=1024, prepared iterative evaluation is fastest among these three implementations for all matrix types tested; first-use Toeplitz brute force and iterative evaluation are approximately tied. Recursive evaluation needs less workspace than iterative evaluation. These are local observations, not a claim of global optimality.
+The earlier [compact brute-force/recursive/iterative comparison](analysis/packed/README.md) ([HTML charts](analysis/packed/report.html)) measures all three improved algorithms, with the old versions timed in the same run. It separates first use, prepared evaluation with allocations, and prepared evaluation with reusable buffers. It also reports memory with and without retained coefficients. At N=1024, prepared iterative evaluation is fastest among these three implementations for all matrix types tested; first-use Toeplitz brute force and iterative evaluation are approximately tied. Recursive evaluation needs less workspace than iterative evaluation. These are local observations, not a claim of global optimality.
 
 The [earlier three-way comparison](analysis/iterative/README.md) is preserved as history. The [paper-to-code correspondence](docs/paper-correspondence.zh-TW.md) explains the formulas, independent checks, and implementation choices. The [4×4 audit](analysis/params4/index.html) connects the paper's general formula to shared variables and their lifetimes. Read [the reference iterative implementation notes](docs/iterative.md) for its APIs, costs, and limitations.
 

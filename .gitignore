@@ -3,6 +3,7 @@ __pycache__/
 .venv/
 .tools/
 .zig-cache/
+.zig-global-cache/
 build/
 *.exe
 *.obj

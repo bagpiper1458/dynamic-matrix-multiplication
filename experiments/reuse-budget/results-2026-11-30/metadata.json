@@ -1,0 +1,101 @@
+{
+  "report_date": "2026-11-30",
+  "timezone": "Asia/Taipei",
+  "started_utc": "2026-11-30T15:13:59.967489+00:00",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "machine": "AMD64",
+  "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+  "logical_cpu_count": 16,
+  "seed": 20261130,
+  "repeats": 11,
+  "compiler": "Zig 0.13.0 / Clang 18.1.6; see compiler logs",
+  "flags": "-std=c++17 -O3 -Wall -Wextra -Wpedantic -fno-lto; kernels also -fstack-usage",
+  "target": "Zig native default; same host for all variants; not a firmware target",
+  "calibration": "discarded doubling batches; min 128, max 262144; target >= 5 ms; multiple of 16",
+  "measurement": "public *_into evaluation plus call/loop/input indexing; no setup, allocation, checksum or counters",
+  "sampling": "11 sizes; 1 matrix per kind/size; 16 rotating vectors; shuffled variant order each repeat",
+  "empty_control": "loop, argument passing and an out-of-line empty function; descriptive only, not subtracted",
+  "limitations": [
+    "no CPU affinity or frequency lock",
+    "no cache flushing",
+    "not per-call latency percentiles"
+  ],
+  "source_sha256": {
+    "cpp/dynamic_matrix.hpp": "84744f3b392ab1305293e7e9b2f847466156b0b5950290586281384e6f7daab8",
+    "cpp/packed_matrix.hpp": "137c2fd1a8781818e347bbf5b7fb1083bc70e5e8f24d84531fe2e381f06481aa",
+    "tools/tracked_heap.hpp": "8a7e28e31019b0781204814b77e88c77f95d91cf8340dae0a5e2b8a60633e5a8",
+    "tests/fixtures.txt": "7284d2c0ee9449816bba20c64149940c14255917dff13d987529d1cc968a19ba",
+    "experiments/shared-gh/problem.hpp": "ad6f4335c13aa354d9c3ce1c10f657dbd25530868adc146d805ba6928f499988",
+    "experiments/shared-gh/shared_matrix.hpp": "154213344a1f21d03b8bbfe69f1e0cdc05114e98d884e0603ea2da4e0e795eab",
+    "experiments/shared-gh/test.cpp": "027f971626f8301b416ae2429faf39d7331eb975c2cb12515add02c0797187a5",
+    "experiments/reuse-budget/kernels.hpp": "ec5e5347f0db659b87af9d41d0aecde1245e4f207afe6730b3e218c618a23ae6",
+    "experiments/reuse-budget/kernels.cpp": "4a36a72b53288b76083c489af230d58226f436fab95a44eb8a1974bf62a9834a",
+    "experiments/reuse-budget/compare.cpp": "44daff36b482afed716d678ac086ce502553300d733fe80a25f05f655246c8f4",
+    "experiments/reuse-budget/memory.cpp": "ef03d037ff1b866485c4dbc140a0d0ddccf980ae6ee451f594149a8bef3a4122",
+    "experiments/reuse-budget/build.ps1": "104e4075c69cffdb5fdc047c521b170a5e527b9928dc3c54490c0c1052d4011b",
+    "experiments/reuse-budget/run.py": "3cbb35ff13ed8d77ce705106d3db10e74818975ff179b703f49a882bb9507a6d"
+  },
+  "binary_sha256": {
+    "shared_gh_test": "3b83c62a99347640f314538ce28f08c7341024e13469b02a55e1a1589516fe76",
+    "reuse_memory": "6a1d6410d77833b43504bd9af6a69818aeefe346363a3b77f31e022b382ea68e",
+    "reuse_compare": "812ce19927a6eb377d343df4723718df8f1f379ad8d94785a342d42496ceb3dc"
+  },
+  "commands": [
+    {
+      "name": "shared_gh_test",
+      "arguments": [
+        "tests/fixtures.txt"
+      ],
+      "seconds": 0.18417539994698018
+    },
+    {
+      "name": "reuse_memory",
+      "arguments": [],
+      "seconds": 0.13457150000613183
+    },
+    {
+      "name": "reuse_compare",
+      "arguments": [
+        "toeplitz",
+        "11"
+      ],
+      "seconds": 6.193756600026973
+    },
+    {
+      "name": "reuse_compare",
+      "arguments": [
+        "circulant",
+        "11"
+      ],
+      "seconds": 6.79955220001284
+    },
+    {
+      "name": "reuse_compare",
+      "arguments": [
+        "unit-circulant",
+        "11"
+      ],
+      "seconds": 6.522906700032763
+    }
+  ],
+  "logs": {
+    "shared_gh_test:tests/fixtures.txt": "",
+    "reuse_memory": "PASS: 165 cases / 2640 reuse calls; zero allocations and zero additional heap payload; sizeof(Vector)=24; sizeof(SharedPlan)=48\n",
+    "reuse_compare:toeplitz": "PASS: all 880 pre-timing outputs and all timed-batch final outputs; compiler=18.1.6 (https://github.com/ziglang/zig-bootstrap 98bc6bf4fc4009888d33941daf6b600d20a42a56); seed=20261130; 16 rotating vectors; checksum outside timer; public API validation included\n",
+    "reuse_compare:circulant": "PASS: all 880 pre-timing outputs and all timed-batch final outputs; compiler=18.1.6 (https://github.com/ziglang/zig-bootstrap 98bc6bf4fc4009888d33941daf6b600d20a42a56); seed=20261130; 16 rotating vectors; checksum outside timer; public API validation included\n",
+    "reuse_compare:unit-circulant": "PASS: all 880 pre-timing outputs and all timed-batch final outputs; compiler=18.1.6 (https://github.com/ziglang/zig-bootstrap 98bc6bf4fc4009888d33941daf6b600d20a42a56); seed=20261130; 16 rotating vectors; checksum outside timer; public API validation included\n"
+  },
+  "cpu_name": "AMD Ryzen 7 8700G w/ Radeon 780M Graphics",
+  "assembly_sha256": "7fe06281e72a6eb355e811584f2cf32dc385b2ecf326bf8217e0a5724181fe4e",
+  "object_sha256": "c40b539a6dfc9080a4c067d929ea45537b9f9ef636461842e4fae41b3e7d6785",
+  "historical_results_unchanged": true,
+  "finished_utc": "2026-11-30T15:14:20.485492+00:00",
+  "data_sha256": {
+    "correctness.log": "46e2c3a24690a8a152b6ce93ea73ec12e79277d5df7828dea51f616db2991b43",
+    "kernels.su": "07b04b49255123c73c39fe273ba5650df8f35ad855e9c4e9cc195880079fc578",
+    "memory.csv": "e07bb4ff8123b020c86280d8c8f3bfb0958752f215b3ad98846ea7ec118dc466",
+    "raw-circulant.csv": "345938f70a610b52695ff372368fc5fa681da7664d143aa14e45050e67152848",
+    "raw-toeplitz.csv": "4dac3235f9bb58e85046353a3eae4aa0eeb6640b83c9adf347da38d2fddf3e9a",
+    "raw-unit-circulant.csv": "20d97c6f7eff8ce3b70d163733211b8de6ca927e3bf5a1edc8f6ff13c83e6b29"
+  }
+}

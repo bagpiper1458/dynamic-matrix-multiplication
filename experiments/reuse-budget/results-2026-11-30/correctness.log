@@ -1,0 +1,1 @@
+PASS: 65536 scalar products; expanded/compact G/H sharing and both evaluators through N=1024; instrumented preparation XORs; full coefficient correspondence; dense oracle through N=32; changing/zero inputs; workspace guards; invalid inputs; 72 shared fixtures

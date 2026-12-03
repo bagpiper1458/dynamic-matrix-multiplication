@@ -16,3 +16,7 @@ foreach(target dm_test dm_benchmark dm_compare dm_compare_packed)
 endforeach()
 enable_testing()
 add_test(NAME cpp_correctness COMMAND dm_test "${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures.txt")
+
+# Include the later G/H-sharing and preallocated-evaluation experiments in CI.
+add_subdirectory(experiments/shared-gh)
+add_subdirectory(experiments/reuse-budget)

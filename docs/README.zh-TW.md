@@ -4,7 +4,11 @@
 
 [PARAMS 完整推導](params-derivation.zh-TW.md) 定義 pos、block、預計算與生命週期，並使用舊碼的 lowbit 生成方式核對。
 
-最新的 [三版本效能與記憶體報告](../analysis/packed/report.html) 比較改善後的 C++ brute force、recursive、iterative，並在同次執行中測量原版供對照。原版公式與結果通過驗證；這次改善係數儲存、預計算與內圈成本，不宣稱已證明全域最佳。[新版 API 與取捨](packed.md) 說明共用係數格式、預配置緩衝區，以及較少 XOR 和較低實測時間的差別。
+目前請先看 [五種方案的 reuse、stack 與記憶體結果](../experiments/reuse-budget/results-2026-11-30/REPORT.md)，以及 [Expanded／Compact 係數共享實作](../experiments/shared-gh/README.md)。最新實驗先準備係數、輸出與工作區，再量測求值；checksum 放在計時外，並驗證 165 組情境、2,640 次求值期間皆無新增 heap 配置。
+
+一般 circulant、1024×1024 的本機 CPU 結果：Expanded iterative 約 **5.29 倍速**；Compact iterative 約 **4.41 倍速**，常駐 heap 資料比 Expanded iterative 少約 **24.8%**。Compact recursive 使用較小的工作區，另列出遞迴 stack 靜態估計與管理物件成本。完整表格、三類矩陣、原始 CSV、圖表和重現方式都在上述報告；不把 x64 stack 估計當成韌體實測，也不宣稱 GPU 效能。
+
+先前的 [三版本效能與記憶體報告](../analysis/packed/report.html) 比較改善後的 C++ brute force、recursive、iterative，並在同次執行中測量原版供對照。原版公式與結果通過驗證；這次改善係數儲存、預計算與內圈成本，不宣稱已證明全域最佳。[新版 API 與取捨](packed.md) 說明共用係數格式、預配置緩衝區，以及較少 XOR 和較低實測時間的差別。
 
 ## 實作範圍
 
@@ -41,6 +45,6 @@ python -m dynamic_matrix benchmark --kind unit-circulant --output benchmarks/loc
 
 ## 專案與來源
 
-[GitHub repository](https://github.com/bagpiper1458/dynamic-matrix-multiplication) 收錄程式、測試、推導文件、比較方法與原始測量資料。最新比較位於 `analysis/packed`；`analysis/iterative` 和 `analysis/recursive` 保留先前實作的歷史結果。
+[GitHub repository](https://github.com/bagpiper1458/dynamic-matrix-multiplication) 收錄程式、測試、推導文件、比較方法與原始測量資料。最新比較位於 `experiments/reuse-budget`，係數共享實驗位於 `experiments/shared-gh`；`analysis/packed`、`analysis/iterative` 和 `analysis/recursive` 保留歷史結果。
 
 專案尚未指定散布授權條款。論文的作者資訊與來源記載於英文 README；repository 不包含論文全文或原實驗環境，不宣稱重現論文中的歷史測量數字。

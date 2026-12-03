@@ -1,0 +1,17 @@
+experiments/reuse-budget/kernels.cpp:6:_ZN12reuse_budget14evaluate_bruteERKN20shared_gh_experiment7ProblemERKNSt3__16vectorIhNS4_9allocatorIhEEEERS8_	40	static
+experiments/reuse-budget/kernels.cpp:9:_ZN12reuse_budget18evaluate_recursiveERKN14dynamic_matrix10SharedPlanERKNSt3__16vectorIhNS4_9allocatorIhEEEERS8_SB_	40	static
+experiments/reuse-budget/../shared-gh/shared_matrix.hpp:223:_ZNK14dynamic_matrix10SharedPlan14recursive_intoERKNSt3__16vectorIhNS1_9allocatorIhEEEERS5_S8_PNS_6CountsE	88	static
+experiments/reuse-budget/kernels.cpp:12:_ZN12reuse_budget18evaluate_iterativeERKN14dynamic_matrix10SharedPlanERKNSt3__16vectorIhNS4_9allocatorIhEEEERS8_SB_	88	static
+experiments/reuse-budget/kernels.cpp:15:_ZN12reuse_budget13empty_controlERKN14dynamic_matrix10SharedPlanERKNSt3__16vectorIhNS4_9allocatorIhEEEERS8_SB_	32	static
+experiments/reuse-budget/../shared-gh/../../cpp/packed_matrix.hpp:243:_ZN14dynamic_matrix26brute_force_circulant_intoERKNSt3__16vectorIhNS0_9allocatorIhEEEES6_RS4_PNS_6CountsE	344	static
+experiments/reuse-budget/../shared-gh/../../cpp/packed_matrix.hpp:228:_ZN14dynamic_matrix25brute_force_toeplitz_intoERKNSt3__16vectorIhNS0_9allocatorIhEEEES6_S6_RS4_PNS_6CountsE	360	static
+.tools\zig-windows-x86_64-0.13.0\lib\libcxx\include/stdexcept:140:_ZNSt16invalid_argumentC2B8ne180100EPKc	40	static
+experiments/reuse-budget/../shared-gh/../../cpp/dynamic_matrix.hpp:32:_ZN14dynamic_matrix6detail14check_toeplitzERKNSt3__16vectorIhNS1_9allocatorIhEEEES7_	56	static
+experiments/reuse-budget/../shared-gh/shared_matrix.hpp:188:_ZNK14dynamic_matrix10SharedPlan5checkERKNSt3__16vectorIhNS1_9allocatorIhEEEES7_S7_y	56	static
+experiments/reuse-budget/../shared-gh/shared_matrix.hpp:43:_ZN14dynamic_matrix16shared_gh_detail9recursiveILb1EEEvPKhyS3_PhS4_y	120	static
+experiments/reuse-budget/../shared-gh/shared_matrix.hpp:43:_ZN14dynamic_matrix16shared_gh_detail9recursiveILb0EEEvPKhyS3_PhS4_y	136	static
+experiments/reuse-budget/../shared-gh/../../cpp/packed_matrix.hpp:72:_ZN14dynamic_matrix13packed_detail18evaluate_recursiveILb1EEEvPKhyS3_PhS4_y	120	static
+experiments/reuse-budget/../shared-gh/../../cpp/packed_matrix.hpp:72:_ZN14dynamic_matrix13packed_detail18evaluate_recursiveILb0EEEvPKhyS3_PhS4_y	120	static
+experiments/reuse-budget/../shared-gh/shared_matrix.hpp:103:_ZN14dynamic_matrix16shared_gh_detail9iterativeERKNSt3__16vectorIhNS1_9allocatorIhEEEES7_RS5_S8_yb	408	static
+experiments/reuse-budget/../shared-gh/../../cpp/packed_matrix.hpp:103:_ZN14dynamic_matrix13packed_detail18evaluate_iterativeERKNSt3__16vectorIhNS1_9allocatorIhEEEES7_RS5_S8_b	392	static
+experiments/reuse-budget/../shared-gh/shared_matrix.hpp:80:_ZN14dynamic_matrix16shared_gh_detail16multiply_compactEPKhPhyyb	144	static

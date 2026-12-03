@@ -1,0 +1,102 @@
+{
+  "started_utc": "2026-11-20T23:36:37.692490+00:00",
+  "report_date_local": "2026-11-21",
+  "timezone": "Asia/Taipei",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "machine": "AMD64",
+  "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+  "processor_identifier": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+  "logical_cpu_count": 16,
+  "python": "3.12.14",
+  "baseline_git_revision": "2a07b77ca26266847a5391f3cd8ec6a8a59c5123",
+  "compile_flags": "-std=c++17 -O3 -Wall -Wextra -Wpedantic",
+  "compiler_driver_this_run": "Zig 0.13.0 c++ (Clang 18.1.6)",
+  "seed": 20261121,
+  "max_exponent": 10,
+  "repeats": 9,
+  "iterations_per_sample": 64,
+  "vectors_per_size": 16,
+  "matrices_per_kind_and_size": 1,
+  "warmup_calls_per_phase": 3,
+  "phase_order": "shuffled each repeat",
+  "preparation": "iterative for every plan, including recursive evaluation",
+  "timing": "steady_clock; batch average ms/call; counters and heap tracking disabled",
+  "input_schedule": "16 rotating vectors; each repeat uses the same vector sequence across phases",
+  "memory": "separate process; requested live C++ new/delete payload, not RSS",
+  "source_sha256": {
+    "cpp/dynamic_matrix.hpp": "84744f3b392ab1305293e7e9b2f847466156b0b5950290586281384e6f7daab8",
+    "cpp/packed_matrix.hpp": "137c2fd1a8781818e347bbf5b7fb1083bc70e5e8f24d84531fe2e381f06481aa",
+    "tools/tracked_heap.hpp": "8a7e28e31019b0781204814b77e88c77f95d91cf8340dae0a5e2b8a60633e5a8",
+    "tests/fixtures.txt": "7284d2c0ee9449816bba20c64149940c14255917dff13d987529d1cc968a19ba",
+    "experiments/shared-gh/shared_matrix.hpp": "154213344a1f21d03b8bbfe69f1e0cdc05114e98d884e0603ea2da4e0e795eab",
+    "experiments/shared-gh/problem.hpp": "ad6f4335c13aa354d9c3ce1c10f657dbd25530868adc146d805ba6928f499988",
+    "experiments/shared-gh/test.cpp": "027f971626f8301b416ae2429faf39d7331eb975c2cb12515add02c0797187a5",
+    "experiments/shared-gh/compare.cpp": "835b2a10e1421a3ca0350403be3c7c51e7463bce0eb67908512423de4c05b36c",
+    "experiments/shared-gh/memory.cpp": "2f3fa5181040eb8959ba3210c65c782a95c0f73438d8e7749a4a6b88e33a3a98",
+    "experiments/shared-gh/run.py": "79b9114825c2b39eeeeaace7cbb09f3c6ba141c27892ae3f51adae329e49bca5"
+  },
+  "binary_sha256": {
+    "test": "cd7b9833fc6f8e56c2a0bc5add9bc1ed0323f7a05d900218331af112aa955c0e",
+    "memory": "c4acb6d262b1aee7a5806e7f2b3b351f0898ef200d27e2ea5e1b6462ee8753b3",
+    "compare": "5f0509cf3bfc09620f4fbd5aac3933dfea36e1b15cb0c7b8c7ff04fa7cd38a80"
+  },
+  "commands": [
+    {
+      "binary": "shared_gh_test.exe",
+      "arguments": [
+        "tests/fixtures.txt"
+      ],
+      "elapsed_seconds": 0.15182390005793422
+    },
+    {
+      "binary": "shared_gh_memory.exe",
+      "arguments": [],
+      "elapsed_seconds": 0.03578809997998178
+    },
+    {
+      "binary": "shared_gh_compare.exe",
+      "arguments": [
+        "10",
+        "9",
+        "64",
+        "toeplitz"
+      ],
+      "elapsed_seconds": 4.352616399992257
+    },
+    {
+      "binary": "shared_gh_compare.exe",
+      "arguments": [
+        "10",
+        "9",
+        "64",
+        "circulant"
+      ],
+      "elapsed_seconds": 4.797703700023703
+    },
+    {
+      "binary": "shared_gh_compare.exe",
+      "arguments": [
+        "10",
+        "9",
+        "64",
+        "unit-circulant"
+      ],
+      "elapsed_seconds": 4.744176000007428
+    }
+  ],
+  "logs": {
+    "test": "PASS: 65536 scalar products; expanded/compact G/H sharing and both evaluators through N=1024; instrumented preparation XORs; full coefficient correspondence; dense oracle through N=32; changing/zero inputs; workspace guards; invalid inputs; 72 shared fixtures\n",
+    "memory": "PASS: 231 memory cases; retained/extra/cold peak invariants; all reuse paths allocate zero times\n",
+    "toeplitz": "compiler=Clang 18.1.6 (https://github.com/ziglang/zig-bootstrap 98bc6bf4fc4009888d33941daf6b600d20a42a56)\nseed=20261121 repeats=9 iterations=64 vectors_per_size=16 warmup_calls_per_phase=3 units=ms_per_call counters=disabled preparation=iterative_for_all field_kernel=gf_mul_0x11B\n",
+    "circulant": "compiler=Clang 18.1.6 (https://github.com/ziglang/zig-bootstrap 98bc6bf4fc4009888d33941daf6b600d20a42a56)\nseed=20261121 repeats=9 iterations=64 vectors_per_size=16 warmup_calls_per_phase=3 units=ms_per_call counters=disabled preparation=iterative_for_all field_kernel=gf_mul_0x11B\n",
+    "unit-circulant": "compiler=Clang 18.1.6 (https://github.com/ziglang/zig-bootstrap 98bc6bf4fc4009888d33941daf6b600d20a42a56)\nseed=20261121 repeats=9 iterations=64 vectors_per_size=16 warmup_calls_per_phase=3 units=ms_per_call counters=disabled preparation=iterative_for_all field_kernel=gf_mul_0x11B\n"
+  },
+  "source_hashes_unchanged_during_run": true,
+  "finished_utc": "2026-11-20T23:36:52.337490+00:00",
+  "data_sha256": {
+    "memory.csv": "389f785b35b066aaa1bfb85692dca6b8c29e6023602d236adb6165242beddf07",
+    "raw-circulant.csv": "dcc27d6db4727c229dbd60fcb807e95fd161bb63dcd5de84ca2c1bfcbe3e3619",
+    "raw-toeplitz.csv": "e55066e17874ba5c2f75f94028a3423988f204f618ea706dca2ba6fb48b0e5c9",
+    "raw-unit-circulant.csv": "e4d08893ca8b3b58d38f0688bf1e922c306d9983c9a84ca82ae6122a3ba09925"
+  }
+}

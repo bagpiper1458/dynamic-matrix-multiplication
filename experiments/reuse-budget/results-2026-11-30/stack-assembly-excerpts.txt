@@ -1,0 +1,209 @@
+_ZN12reuse_budget14evaluate_bruteERKN20shared_gh_experiment7ProblemERKNSt3__16vectorIhNS4_9allocatorIhEEEERS8_
+	.seh_stackalloc 40
+	.seh_endprologue
+	jmp	_ZN14dynamic_matrix26brute_force_circulant_intoERKNSt3__16vectorIhNS0_9allocatorIhEEEES6_RS4_PNS_6CountsE # TAILCALL
+	callq	_ZN14dynamic_matrix25brute_force_toeplitz_intoERKNSt3__16vectorIhNS0_9allocatorIhEEEES6_S6_RS4_PNS_6CountsE
+
+_ZN12reuse_budget18evaluate_recursiveERKN14dynamic_matrix10SharedPlanERKNSt3__16vectorIhNS4_9allocatorIhEEEERS8_SB_
+	.seh_stackalloc 40
+	.seh_endprologue
+	callq	_ZNK14dynamic_matrix10SharedPlan14recursive_intoERKNSt3__16vectorIhNS1_9allocatorIhEEEERS5_S8_PNS_6CountsE
+
+_ZNK14dynamic_matrix10SharedPlan14recursive_intoERKNSt3__16vectorIhNS1_9allocatorIhEEEERS5_S8_PNS_6CountsE
+	.seh_pushreg %r15
+	.seh_pushreg %r14
+	.seh_pushreg %rsi
+	.seh_pushreg %rdi
+	.seh_pushreg %rbx
+	.seh_stackalloc 48
+	.seh_endprologue
+	callq	_ZNK14dynamic_matrix10SharedPlan5checkERKNSt3__16vectorIhNS1_9allocatorIhEEEES7_S7_y
+	callq	_ZN14dynamic_matrix16shared_gh_detail9recursiveILb1EEEvPKhyS3_PhS4_y
+	callq	_ZN14dynamic_matrix13packed_detail18evaluate_recursiveILb1EEEvPKhyS3_PhS4_y
+	callq	_ZN14dynamic_matrix13packed_detail18evaluate_recursiveILb0EEEvPKhyS3_PhS4_y
+	callq	_ZN14dynamic_matrix16shared_gh_detail9recursiveILb0EEEvPKhyS3_PhS4_y
+
+_ZN12reuse_budget18evaluate_iterativeERKN14dynamic_matrix10SharedPlanERKNSt3__16vectorIhNS4_9allocatorIhEEEERS8_SB_
+	.seh_pushreg %r14
+	.seh_pushreg %rsi
+	.seh_pushreg %rdi
+	.seh_pushreg %rbx
+	.seh_stackalloc 56
+	.seh_endprologue
+	callq	_ZNK14dynamic_matrix10SharedPlan5checkERKNSt3__16vectorIhNS1_9allocatorIhEEEES7_S7_y
+	callq	_ZN14dynamic_matrix16shared_gh_detail9iterativeERKNSt3__16vectorIhNS1_9allocatorIhEEEES7_RS5_S8_yb
+	callq	_ZN14dynamic_matrix13packed_detail18evaluate_iterativeERKNSt3__16vectorIhNS1_9allocatorIhEEEES7_RS5_S8_b
+
+_ZN12reuse_budget13empty_controlERKN14dynamic_matrix10SharedPlanERKNSt3__16vectorIhNS4_9allocatorIhEEEERS8_SB_
+	.seh_stackalloc 32
+	.seh_endprologue
+
+_ZN14dynamic_matrix26brute_force_circulant_intoERKNSt3__16vectorIhNS0_9allocatorIhEEEES6_RS4_PNS_6CountsE
+	.seh_pushreg %r15
+	.seh_pushreg %r14
+	.seh_pushreg %r13
+	.seh_pushreg %r12
+	.seh_pushreg %rsi
+	.seh_pushreg %rdi
+	.seh_pushreg %rbp
+	.seh_pushreg %rbx
+	.seh_stackalloc 280
+	.seh_endprologue
+	callq	__cxa_allocate_exception
+	callq	_ZNSt16invalid_argumentC2B8ne180100EPKc
+	callq	__cxa_allocate_exception
+	callq	_ZNSt16invalid_argumentC2B8ne180100EPKc
+	callq	__cxa_throw
+	callq	__cxa_free_exception
+	callq	_Unwind_Resume
+
+_ZN14dynamic_matrix25brute_force_toeplitz_intoERKNSt3__16vectorIhNS0_9allocatorIhEEEES6_S6_RS4_PNS_6CountsE
+	.seh_pushreg %r15
+	.seh_pushreg %r14
+	.seh_pushreg %r13
+	.seh_pushreg %r12
+	.seh_pushreg %rsi
+	.seh_pushreg %rdi
+	.seh_pushreg %rbp
+	.seh_pushreg %rbx
+	.seh_stackalloc 296
+	.seh_endprologue
+	callq	_ZN14dynamic_matrix6detail14check_toeplitzERKNSt3__16vectorIhNS1_9allocatorIhEEEES7_
+	callq	__cxa_allocate_exception
+	callq	_ZNSt16invalid_argumentC2B8ne180100EPKc
+	callq	__cxa_throw
+	callq	__cxa_free_exception
+	callq	_Unwind_Resume
+
+_ZNSt16invalid_argumentC2B8ne180100EPKc
+	.seh_pushreg %rsi
+	.seh_stackalloc 32
+	.seh_endprologue
+	callq	_ZNSt11logic_errorC2EPKc
+
+_ZN14dynamic_matrix6detail14check_toeplitzERKNSt3__16vectorIhNS1_9allocatorIhEEEES7_
+	.seh_pushreg %rsi
+	.seh_pushreg %rdi
+	.seh_stackalloc 40
+	.seh_endprologue
+	callq	__cxa_allocate_exception
+	callq	_ZNSt16invalid_argumentC2B8ne180100EPKc
+	callq	__cxa_allocate_exception
+	callq	_ZNSt16invalid_argumentC2B8ne180100EPKc
+	callq	__cxa_throw
+	callq	__cxa_free_exception
+	callq	_Unwind_Resume
+
+_ZNK14dynamic_matrix10SharedPlan5checkERKNSt3__16vectorIhNS1_9allocatorIhEEEES7_S7_y
+	.seh_pushreg %rsi
+	.seh_pushreg %rdi
+	.seh_stackalloc 40
+	.seh_endprologue
+	callq	__cxa_allocate_exception
+	callq	_ZNSt16invalid_argumentC2B8ne180100EPKc
+	callq	__cxa_allocate_exception
+	callq	_ZNSt16invalid_argumentC2B8ne180100EPKc
+	callq	__cxa_throw
+	callq	__cxa_free_exception
+	callq	_Unwind_Resume
+
+_ZN14dynamic_matrix16shared_gh_detail9recursiveILb1EEEvPKhyS3_PhS4_y
+	.seh_pushreg %r15
+	.seh_pushreg %r14
+	.seh_pushreg %r13
+	.seh_pushreg %r12
+	.seh_pushreg %rsi
+	.seh_pushreg %rdi
+	.seh_pushreg %rbp
+	.seh_pushreg %rbx
+	.seh_stackalloc 56
+	.seh_endprologue
+	callq	_ZN14dynamic_matrix13packed_detail18evaluate_recursiveILb0EEEvPKhyS3_PhS4_y
+	callq	_ZN14dynamic_matrix16shared_gh_detail9recursiveILb1EEEvPKhyS3_PhS4_y
+	callq	_ZN14dynamic_matrix16shared_gh_detail9recursiveILb1EEEvPKhyS3_PhS4_y
+
+_ZN14dynamic_matrix16shared_gh_detail9recursiveILb0EEEvPKhyS3_PhS4_y
+	.seh_pushreg %r15
+	.seh_pushreg %r14
+	.seh_pushreg %r13
+	.seh_pushreg %r12
+	.seh_pushreg %rsi
+	.seh_pushreg %rdi
+	.seh_pushreg %rbp
+	.seh_pushreg %rbx
+	.seh_stackalloc 72
+	.seh_endprologue
+	callq	_ZN14dynamic_matrix13packed_detail18evaluate_recursiveILb0EEEvPKhyS3_PhS4_y
+	callq	_ZN14dynamic_matrix16shared_gh_detail9recursiveILb0EEEvPKhyS3_PhS4_y
+	callq	_ZN14dynamic_matrix16shared_gh_detail9recursiveILb0EEEvPKhyS3_PhS4_y
+
+_ZN14dynamic_matrix13packed_detail18evaluate_recursiveILb1EEEvPKhyS3_PhS4_y
+	.seh_pushreg %r15
+	.seh_pushreg %r14
+	.seh_pushreg %r13
+	.seh_pushreg %r12
+	.seh_pushreg %rsi
+	.seh_pushreg %rdi
+	.seh_pushreg %rbp
+	.seh_pushreg %rbx
+	.seh_stackalloc 56
+	.seh_endprologue
+	callq	_ZN14dynamic_matrix13packed_detail18evaluate_recursiveILb0EEEvPKhyS3_PhS4_y
+	callq	_ZN14dynamic_matrix13packed_detail18evaluate_recursiveILb1EEEvPKhyS3_PhS4_y
+	callq	_ZN14dynamic_matrix13packed_detail18evaluate_recursiveILb1EEEvPKhyS3_PhS4_y
+
+_ZN14dynamic_matrix13packed_detail18evaluate_recursiveILb0EEEvPKhyS3_PhS4_y
+	.seh_pushreg %r15
+	.seh_pushreg %r14
+	.seh_pushreg %r13
+	.seh_pushreg %r12
+	.seh_pushreg %rsi
+	.seh_pushreg %rdi
+	.seh_pushreg %rbp
+	.seh_pushreg %rbx
+	.seh_stackalloc 56
+	.seh_endprologue
+	callq	_ZN14dynamic_matrix13packed_detail18evaluate_recursiveILb0EEEvPKhyS3_PhS4_y
+	callq	_ZN14dynamic_matrix13packed_detail18evaluate_recursiveILb0EEEvPKhyS3_PhS4_y
+	callq	_ZN14dynamic_matrix13packed_detail18evaluate_recursiveILb0EEEvPKhyS3_PhS4_y
+
+_ZN14dynamic_matrix16shared_gh_detail9iterativeERKNSt3__16vectorIhNS1_9allocatorIhEEEES7_RS5_S8_yb
+	.seh_pushreg %r15
+	.seh_pushreg %r14
+	.seh_pushreg %r13
+	.seh_pushreg %r12
+	.seh_pushreg %rsi
+	.seh_pushreg %rdi
+	.seh_pushreg %rbp
+	.seh_pushreg %rbx
+	.seh_stackalloc 344
+	.seh_endprologue
+	callq	memmove
+	callq	_ZN14dynamic_matrix16shared_gh_detail16multiply_compactEPKhPhyyb
+	jmp	memmove                         # TAILCALL
+
+_ZN14dynamic_matrix13packed_detail18evaluate_iterativeERKNSt3__16vectorIhNS1_9allocatorIhEEEES7_RS5_S8_b
+	.seh_pushreg %r15
+	.seh_pushreg %r14
+	.seh_pushreg %r13
+	.seh_pushreg %r12
+	.seh_pushreg %rsi
+	.seh_pushreg %rdi
+	.seh_pushreg %rbp
+	.seh_pushreg %rbx
+	.seh_stackalloc 328
+	.seh_endprologue
+	callq	memmove
+	jmp	memmove                         # TAILCALL
+
+_ZN14dynamic_matrix16shared_gh_detail16multiply_compactEPKhPhyyb
+	.seh_pushreg %r15
+	.seh_pushreg %r14
+	.seh_pushreg %r13
+	.seh_pushreg %r12
+	.seh_pushreg %rsi
+	.seh_pushreg %rdi
+	.seh_pushreg %rbp
+	.seh_pushreg %rbx
+	.seh_stackalloc 80
+	.seh_endprologue
