@@ -31,6 +31,7 @@ def main():
     suffix = '.exe' if os.name == 'nt' else ''
     binaries = {name: args.bin_dir/(name+suffix) for name in ('shared_gh_test','reuse_memory','reuse_compare')}
     sources = [ROOT/'cpp/dynamic_matrix.hpp', ROOT/'cpp/packed_matrix.hpp', ROOT/'tools/tracked_heap.hpp',
+               ROOT/'tools/vector_allocation_probe.hpp',
                ROOT/'tests/fixtures.txt', *[HERE.parent/'shared-gh'/f for f in ('problem.hpp','shared_matrix.hpp','test.cpp')],
                *[HERE/f for f in ('kernels.hpp','kernels.cpp','compare.cpp','memory.cpp','build.ps1','run.py')]]
     source_hashes = {f.relative_to(ROOT).as_posix(): sha(f) for f in sources}

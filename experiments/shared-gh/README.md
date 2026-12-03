@@ -2,6 +2,8 @@
 
 2026-11-30 補充：[預配置 reuse、stack 與管理成本比較](../reuse-budget/results-2026-11-30/REPORT.md)。此補充保留下列歷史數據，將 checksum 移到計時外，並額外分析本機的遞迴呼叫 stack。
 
+2026-12-03 跨平台修正：記憶體 profiler 分開記錄 vector 可用容量與 `operator new` 配置請求大小，處理 MSVC 大型陣列的額外對齊空間。新增 `*_requested_bytes` 與 `vector_allocator_extra_bytes` 欄；prepare/cold peak 是配置請求峰值，係數、輸出、workspace 與 steady payload 是可用容量。原始 Zig/Clang 資料沒有改寫；當時的已修改程式版本保存在 `results/source-snapshots`，仍依原始雜湊驗證。
+
 這個獨立實驗把「circulant 分解後，G 與 H 使用相同的 A 矩陣」落實成兩種設計，並與既有 brute force、recursive、iterative 實作比較。
 
 **目前結果：預計算與係數儲存確實減少；壓縮係數不保證讓每次向量運算更快。** 因此保留一個偏向速度的 expanded 版本，以及一個偏向係數儲存的 compact 版本。一般 Toeplitz 作為對照。

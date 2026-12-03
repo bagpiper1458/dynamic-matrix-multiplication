@@ -30,7 +30,9 @@ def main():
     for name,digest in meta['data_sha256'].items():
         assert sha(dest/name) == digest, name
     for name,digest in meta['source_sha256'].items():
-        assert sha(ROOT/name) == digest, 'Source changed since measurement: '+name
+        if sha(ROOT/name) != digest:
+            snapshot = dest/'source-snapshots'/name
+            assert snapshot.is_file() and sha(snapshot) == digest, 'Measured source unavailable: '+name
     grouped = defaultdict(list)
     for kind in ('toeplitz','circulant','unit-circulant'):
         for r in csv.DictReader((dest/f'raw-{kind}.csv').open()):

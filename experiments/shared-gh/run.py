@@ -14,7 +14,7 @@ from datetime import datetime, timezone, timedelta
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 SOURCES = [
-    "cpp/dynamic_matrix.hpp", "cpp/packed_matrix.hpp", "tools/tracked_heap.hpp",
+    "cpp/dynamic_matrix.hpp", "cpp/packed_matrix.hpp", "tools/tracked_heap.hpp", "tools/vector_allocation_probe.hpp",
     "tests/fixtures.txt", *[f"experiments/shared-gh/{name}" for name in (
         "shared_matrix.hpp", "problem.hpp", "test.cpp", "compare.cpp", "memory.cpp", "run.py")],
 ]

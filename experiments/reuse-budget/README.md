@@ -30,6 +30,23 @@ blocks, and owner-object sizes. The coefficient vector object is already inside
 `sizeof(SharedPlan)` and is not counted twice. Allocator headers/rounding, original
 matrix and input storage, caller stack and OS memory are not included in payload.
 
+The 2026-12-03 portability fix separates vector capacity from the bytes requested
+from `operator new`: MSVC's standard library can overallocate large vectors for
+alignment. The profiler calibrates same-capacity byte vectors outside measured
+phases and appends `*_requested_bytes` and `vector_allocator_extra_bytes` columns.
+These expose standard-library allocation padding, not the underlying malloc
+header, fragmentation or process RSS. Zero-allocation assertions remain strict.
+Preparation/cold peaks are operator-new request peaks; coefficient/output/workspace
+and retained payload columns are usable byte-vector capacities.
+
+The saved 2026-11-30 data is unchanged and came from Zig/Clang with libc++, where
+these sizes agreed. Exact measured versions of subsequently changed files are
+preserved under `results-2026-11-30/source-snapshots`; their hashes are checked
+against the original manifests. This keeps historical evidence verifiable while
+allowing the portable profiler to evolve. See Microsoft's
+[allocator implementation](https://github.com/microsoft/STL/blob/main/stl/inc/xmemory)
+for the distinction between requested size and vector capacity.
+
 ## Stack scope
 
 `stack_report.py` audits the Windows x64 Clang `.su` report against generated
